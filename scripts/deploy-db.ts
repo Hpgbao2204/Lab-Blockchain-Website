@@ -56,6 +56,15 @@ async function resetOnce(sql: postgres.Sql, token: string | undefined) {
 }
 
 main().catch((e) => {
+  // Neon answers 53000 while the plan's monthly quota is used up. Nothing can be migrated then, but
+  // the build should still ship (e.g. the fix that stops the quota running out); pending
+  // migrations run on the next deploy after the quota resets.
+  // drizzle wraps the driver's error, so the Postgres code sits on `cause`
+  const err = e as { code?: string; cause?: { code?: string } };
+  if ((err?.code ?? err?.cause?.code) === "53000") {
+    console.warn("[deploy-db] The database is over its plan quota (53000): skipping migrations for this build.", e);
+    return;
+  }
   console.error("[deploy-db] Failed:", e);
   process.exit(1);
 });
