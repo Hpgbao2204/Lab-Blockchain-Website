@@ -33,8 +33,8 @@ export async function venuesMetadata(searchParams: VenueSearchParams, kind?: Ven
           ? "Search scientific journals by name, ISSN or publisher, and filter by quartile, impact factor, index and open access."
           : "Find where to publish: search computer science conferences and scientific journals by name, acronym or ISSN, with CORE, CCF, WoS and SCImago ranks.",
     alternates: { canonical: kind === "conference" ? "/venues/conferences" : kind === "journal" ? "/venues/journals" : "/venues" },
-    // filtered and searched views are for people, not for the index
-    robots: q.q || Object.keys(await searchParams).length ? { index: false, follow: true } : undefined,
+    // the venue lookup is a tool for people; crawlers are kept out (robots.txt, src/proxy.ts)
+    robots: { index: false, follow: false },
   };
 }
 

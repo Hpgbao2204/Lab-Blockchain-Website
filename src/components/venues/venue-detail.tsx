@@ -68,6 +68,8 @@ export function venueMetadata(v: Venue): Metadata {
     title: venueTitle(v),
     description: `${v.acronym ? `${v.acronym} (${v.name})` : v.name}: ${bits.filter(Boolean).join(" · ")}. Ranks, metrics and similar ${v.kind}s.`,
     alternates: { canonical: venueHref(v) },
+    // the venue lookup is a tool for people; crawlers are kept out (robots.txt, src/proxy.ts)
+    robots: { index: false, follow: false },
   };
 }
 
