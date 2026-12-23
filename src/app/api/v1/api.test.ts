@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createTestDb } from "@/server/db/client";
 
 // public routes merge the admin's publication changes from the database
@@ -15,6 +15,12 @@ import { GET as unknown } from "./[...path]/route";
 const req = (path: string) => new Request(`http://localhost${path}`);
 
 describe("/api/v1", () => {
+  // creating PGlite and running every migration takes ~5 s on CI; do it here, not inside the first test's 5 s timeout
+  beforeAll(async () => {
+    const { getDb } = await import("@/server/db");
+    await getDb();
+  }, 30_000);
+
   it("lists endpoints", async () => {
     const body = await index().json();
     expect(body.data.version).toBe("v1");
