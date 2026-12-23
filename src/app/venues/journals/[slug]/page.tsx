@@ -5,11 +5,11 @@ import { similarVenues } from "@/server/services/venues";
 import { loadVenue } from "@/app/venues/load-venue";
 
 /**
- * Rendered once and served from Vercel's cache for a day; a venue import revalidates it at once.
- * Every crawler hit used to wake the database (the sitemap lists tens of thousands of venues),
- * which used up Neon's free-plan quota.
+ * The venue data is fixed, so each page is rendered once and then served from Vercel's cache
+ * until the next deploy (a venue import still revalidates it). Every crawler hit used to wake the
+ * database, which used up Neon's free-plan quota.
  */
-export const revalidate = 86400;
+export const revalidate = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
