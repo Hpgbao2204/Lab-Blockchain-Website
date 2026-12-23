@@ -562,6 +562,9 @@ export const venues = pgTable(
     unique("venues_kind_slug").on(t.kind, t.slug),
     index("venues_kind_rank_idx").on(t.kind, t.rankScore),
     index("venues_search_trgm_idx").using("gin", t.search.op("gin_trgm_ops")),
+    // "similar venues" and the topic/area filters match with `@>`; without these every venue page scanned the table
+    index("venues_topics_gin_idx").using("gin", t.topics),
+    index("venues_areas_gin_idx").using("gin", t.areas),
   ],
 );
 export type Venue = typeof venues.$inferSelect;
